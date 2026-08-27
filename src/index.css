@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Figma "light" sky backdrop */
+    --app-bg-image: url("/bg-light.png");
+    --app-bg-color: #b3a4ec;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    /* Figma "dark" sky backdrop */
+    --app-bg-image: url("/bg-dark.png");
+    --app-bg-color: #5b46c9;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--app-bg-color);
+    background-image: var(--app-bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Frosted card, as in the Figma mock. */
+  .glass-panel {
+    @apply rounded-3xl border border-white/40 bg-white/25 shadow-[0_20px_45px_-15px_rgba(76,40,130,0.45)]
+      backdrop-blur-xl
+      dark:border-white/10 dark:bg-white/10;
+  }
+
+  /* Top search bar field. */
+  .search-field {
+    @apply w-full rounded-2xl border border-white/50 bg-white/70 px-4 py-3 text-sm
+      text-slate-900 shadow-sm outline-none transition
+      placeholder:text-slate-400
+      focus-visible:border-violet-400 focus-visible:ring-2 focus-visible:ring-violet-300
+      dark:border-white/15 dark:bg-white/15 dark:text-slate-50
+      dark:placeholder:text-slate-300/70 dark:focus-visible:ring-violet-400/50;
+  }
+
+  /* Square icon button next to the search field. */
+  .search-button {
+    @apply flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-2xl
+      bg-violet-600 text-white shadow-md transition
+      hover:bg-violet-700
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-violet-500
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Circular action button used in history rows and the theme toggle. */
+  .icon-btn {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full
+      bg-white/85 text-slate-600 shadow-sm transition
+      hover:bg-white hover:text-slate-900
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-violet-500
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white/85
+      dark:bg-white/20 dark:text-slate-100
+      dark:hover:bg-white/30 dark:hover:text-white;
+  }
+
+  /* One search-history entry. */
+  .history-row {
+    @apply flex items-center gap-3 rounded-2xl bg-white/40 px-4 py-3
+      dark:bg-white/10;
+  }
+}
